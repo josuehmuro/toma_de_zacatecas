@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>La Toma de Zacatecas, 1914</title>
+  <meta name="description" content="Relato geográfico de la Toma de Zacatecas (23 de junio de 1914): del Porfiriato a Huerta, la batalla hora por hora y sus consecuencias.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Special+Elite&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <header class="portada">
+    <div class="portada-texto">
+      <p class="sobretitulo">23 de junio de 1914</p>
+      <h1>La Toma de Zacatecas</h1>
+      <p class="bajada">Cómo una ciudad rodeada de cerros decidió el fin del gobierno de Victoriano Huerta.</p>
+      <p class="desliza" aria-hidden="true">Desliza ↓</p>
+    </div>
+    <figure class="foto foto-portada">
+      <img src="img/angeles_bufa_1914.jpg" alt="Felipe Ángeles y su estado mayor en el cerro de La Bufa, 1914">
+      <figcaption>Felipe Ángeles y su estado mayor en La Bufa, después de la toma. <span class="fuente">Casasola, 1914 (vía Wikimedia Commons)</span></figcaption>
+    </figure>
+  </header>
+
+  <main class="scrolly">
+    <div class="mapa-wrap">
+      <div id="mapa" role="img" aria-label="Mapa de México"></div>
+      <div id="reloj" aria-hidden="true"></div>
+      <details id="leyenda" open>
+        <summary class="ley-titulo">Bandos</summary>
+        <ul>
+          <li><span class="mu dn"></span>División del Norte (Villa)</li>
+          <li><span class="mu ca"></span>Leales a Carranza (Natera, Durango, Obregón, González)</li>
+          <li><span class="mu fe"></span>Federales (Huerta)</li>
+          <li><span class="ley-fuego"><svg viewBox="0 0 32 34" aria-hidden="true"><path d="M16 1C18 8 27 12 27 21a11 11 0 0 1-22 0c0-6 4-9 5-13 2 4 3 6 5 7 1-4 1-9 1-14z" fill="#B23A1A" stroke="#3B2A1A" stroke-width="1.2"/><path d="M16 13c2 4 6 6 6 10a6 6 0 0 1-12 0c0-3 3-5 6-10z" fill="#F2B233"/></svg></span>Explosión o incendio</li>
+          <li><span class="ley-fuego"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#F2E6C9" stroke="#7A2620" stroke-width="1.6"/><g fill="#3B2A1A"><path transform="rotate(40 16 16)" d="M3 15h18l1.2-1.2h6.6l.8 3.4-5.8 1.6-2.4-2.3H3z"/><path transform="rotate(-40 16 16) translate(32 0) scale(-1 1)" d="M3 15h18l1.2-1.2h6.6l.8 3.4-5.8 1.6-2.4-2.3H3z"/></g></svg></span>Combate</li>
+        </ul>
+        <p class="ley-nota">Posiciones aproximadas</p>
+      </details>
+      <div id="destello" aria-hidden="true"></div>
+    </div>
+    <div id="pasos"></div>
+  </main>
+
+  <section class="cierre" id="cierre">
+    <h2>Metodología</h2>
+    <ul>
+      <li><strong>Posiciones aproximadas.</strong> Cerros, baterías y movimientos están trazados a mano como prototipo; se sustituirán por una digitalización sobre el relieve del INEGI y el <em>Plano de la batalla de Zacatecas</em> de Luis M. Rueda (1962).</li>
+      <li><strong>Horas.</strong> El relato del 23 de junio sigue a Martha Beatriz Loyo (2015), basado en partes militares del AHSDN y del AHUNAM. Otras fuentes dan horas distintas (p. ej., la caída de El Grillo entre las 13:00 y las 17:00).</li>
+      <li><strong>Cifras.</strong> Se muestran como rangos porque las fuentes no coinciden.</li>
+      <li><strong>Episodios con versiones.</strong> La explosión del Palacio Federal y la Máquina 30-30 se presentan como versiones o memoria, no como hechos cerrados.</li>
+      <li><strong>Límites y vías.</strong> El mapa base es actual; las líneas de ferrocarril de 1914 son esquemáticas.</li>
+      <li><strong>Ciudades y colonias.</strong> La mancha urbana (OpenStreetMap) y las colonias de Zacatecas y Guadalupe (INEGI, Delimitación de colonias y otros asentamientos humanos 2026) son las de hoy. En 1914 Zacatecas ocupaba sobre todo la cañada del centro; sirven para ubicar al lector actual.</li>
+    </ul>
+
+    <h2>Fuentes principales</h2>
+    <ul class="fuentes">
+      <li>Loyo, Martha Beatriz. "La Batalla de Zacatecas en 1914. Dos momentos…". INEHRM / LXII Legislatura, 2015. <a href="https://archivos.juridicas.unam.mx/www/bjv/libros/9/4373/6.pdf">PDF</a></li>
+      <li>Ángeles, Felipe. <em>La batalla de Zacatecas</em>. INEHRM, 2019. <a href="https://www.inehrm.gob.mx/recursos/Libros/La_batalla_Zacatecas_FAngeles.pdf">PDF</a></li>
+      <li>INEHRM. <em>Francisco Villa y el villismo en Zacatecas</em>, t. 1, 2024. <a href="https://inehrm.gob.mx/recursos/Libros/2024_francisco_villa_yel_vilismo_en_zacatecas.pdf">PDF</a></li>
+      <li>INAH. "Revisan la toma de Zacatecas (1914) a la luz de la historiografía y la prospección arqueológica", 2023. <a href="https://www.inah.gob.mx/boletines/revisan-la-toma-de-zacatecas-1914-a-la-luz-de-la-historiografia-y-la-prospeccion-arqueologica">Boletín</a></li>
+      <li>SEP. "Beatriz González Ortega, maestra y enfermera humanitaria en la Batalla de Zacatecas", 2025. <a href="https://educacionbasica.sep.gob.mx/beatriz-gonzalez-ortega-maestra-y-enfermera-humanitaria-en-la-batalla-de-zacatecas/">Nota</a></li>
+      <li>Constitución 1917. <em>El triunfo</em> (Tratados de Teoloyucan). <a href="https://constitucion1917.gob.mx/work/models/Constitucion1917/Resource/1511/el_triunfo.pdf">PDF</a></li>
+      <li>Katz, Friedrich. <em>Pancho Villa</em>. Era, 1998.</li>
+    </ul>
+
+    <h2>Créditos</h2>
+    <p>Mapa: <a href="https://maplibre.org">MapLibre GL JS</a>, © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, teselas de <a href="https://openfreemap.org">OpenFreeMap</a>, relieve Terrarium (Mapzen, AWS Open Data); colonias: <a href="https://www.inegi.org.mx/programas/dcah/">INEGI, DCAH 2026</a>. Gráficas: <a href="https://d3js.org">D3</a>. Tipografías: Old Standard TT, Source Serif 4, Source Sans 3 (OFL).</p>
+    <p class="nota">Proyecto personal de divulgación; no es una publicación oficial de ninguna institución.</p>
+  </section>
+
+  <script src="https://unpkg.com/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="data/colonias_zac_gpe.js"></script>
+  <script src="js/geo.js"></script>
+  <script src="js/story.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
