@@ -23,8 +23,8 @@ body {
   margin: 0;
   color: var(--tinta);
   font-family: var(--f-texto);
-  font-size: 19px;
-  line-height: 1.55;
+  font-size: 20px;
+  line-height: 1.6;
   background-color: var(--papel);
   background-image:
     radial-gradient(ellipse at center, rgba(242, 230, 201, 0) 55%, rgba(176, 138, 72, 0.28) 100%),
@@ -62,7 +62,7 @@ h1, h2, h3, h4 { font-family: var(--f-titulo); font-weight: 700; line-height: 1.
   transform: rotate(-1deg);
   filter: sepia(.35);
 }
-.foto figcaption { font-size: .95rem; margin-top: .6rem; font-style: italic; }
+.foto figcaption { font-size: 1rem; margin-top: .6rem; font-style: italic; }
 .foto .fuente { display: block; font-style: normal; font-family: var(--f-ui); font-size: .85rem; color: var(--sepia); }
 
 /* ---------- Scrollytelling ---------- */
@@ -111,7 +111,7 @@ h1, h2, h3, h4 { font-family: var(--f-titulo); font-weight: 700; line-height: 1.
 }
 .paso.activo .tarjeta { opacity: 1; }
 .tarjeta .fecha { font-family: var(--f-ui); font-size: .9rem; letter-spacing: .15em; text-transform: uppercase; color: var(--sepia); margin: 0; }
-.tarjeta h3 { font-size: 1.6rem; margin: .25em 0 .5em; }
+.tarjeta h3 { font-size: 1.7rem; margin: .25em 0 .5em; }
 .tarjeta p { margin: .6em 0; }
 .nota { font-family: var(--f-ui); font-size: .9rem; color: var(--sepia); }
 .aviso { font-family: var(--f-ui); font-size: .9rem; background: rgba(122, 38, 32, .1); border-left: 3px solid var(--fe); padding: .3rem .6rem; }
@@ -153,7 +153,7 @@ td.ca { border-left: 4px solid var(--ca); }
 /* mini gráficas D3 */
 .mini { margin: .8rem 0 .2rem; }
 .mini svg { display: block; width: 100%; overflow: visible; }
-.mini text { font-family: var(--f-ui); font-size: 13.5px; fill: var(--tinta); }
+.mini text { font-family: var(--f-ui); font-size: 14.5px; fill: var(--tinta); }
 .mini .eje path, .mini .eje line { stroke: var(--sepia); }
 .mini .eje text { fill: var(--sepia); }
 
@@ -217,24 +217,24 @@ svg.trazos path.mov.federal { stroke: var(--fe); stroke-dasharray: 2 5; }
 /* ---------- Móvil ---------- */
 @media (max-width: 767px) {
   html, body { overflow-x: clip; }
-  body { font-size: 18px; }
-  /* en teléfono la tarjeta no debe tapar todo el mapa */
-  .tarjeta .foto img { max-height: 22vh; }
+  body { font-size: 19px; }
+  .tarjeta .foto img { max-height: 24vh; }
   .icono.rifles { width: 24px; }
   .icono.fuego.arde { width: 40px; }
   .portada { grid-template-columns: 1fr; gap: 1.5rem; }
-  .scrolly { display: block; }
-  .mapa-wrap { position: sticky; top: 0; height: 100vh; padding: 0; z-index: 0; }
+  /* Teléfono: mapa fijo arriba (proporción 2:3, ancho:alto, con tope de altura) y el texto se desplaza debajo */
+  .scrolly { display: block; --mapa-h: min(150vw, 58vh); }
+  .mapa-wrap { position: sticky; top: 0; height: var(--mapa-h); padding: 0; z-index: 2;
+    background: var(--papel); border-bottom: 2px solid var(--sepia); box-shadow: 0 4px 8px rgba(59, 42, 26, .25); }
   .mapa-wrap::after, #destello { inset: 0; }
   #mapa { border: none; box-shadow: none; }
-  #pasos { position: relative; margin-top: -100vh; z-index: 1; padding: 0 .8rem 40vh; pointer-events: none; }
-  .paso, .separador { pointer-events: none; }
-  .tarjeta { pointer-events: auto; margin: 0 auto; padding: 1rem 1.1rem; }
-  .paso { min-height: 100vh; align-items: flex-end; padding-bottom: 12vh; }
-  .separador { background: rgba(242, 230, 201, .92); padding: 1rem; min-height: 60vh; }
+  #pasos { position: relative; z-index: 1; padding: 0 .8rem calc(100vh - var(--mapa-h)); }
+  .tarjeta { margin: 0 auto; padding: 1rem 1.1rem; max-width: none; }
+  .paso { min-height: calc((100vh - var(--mapa-h)) * .9); align-items: center; padding: 1.2rem 0; }
+  .separador { padding: 1rem; min-height: calc(100vh - var(--mapa-h)); }
   .dos-col { grid-template-columns: 1fr; }
-  #reloj { width: 104px; top: .8rem; right: .8rem; }
-  #leyenda { left: .6rem; top: .8rem; bottom: auto; font-size: .7rem; max-width: 11rem; padding: .35rem .5rem; }
+  #reloj { width: 92px; top: .6rem; right: .6rem; }
+  #leyenda { left: .6rem; top: .8rem; bottom: auto; font-size: .75rem; max-width: 12rem; padding: .35rem .5rem; }
 }
 
 /* ---------- Fuego animado y reloj resaltado ---------- */

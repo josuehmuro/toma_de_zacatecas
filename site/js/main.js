@@ -342,6 +342,8 @@
       .forEach(f => { rifles.nac.push({ fecha: f.properties.fecha, el: icono(RIFLES_SVG, 'rifles', f.geometry.coordinates, 'center') }); });
     GEO.cerros.forEach(k => { rifles.cerros[k.id] = icono(RIFLES_SVG, 'rifles', k.c, 'center'); });
 
+    // en teléfono los créditos del mapa empiezan plegados (botón ⓘ) para no robar espacio
+    if (esMovil()) document.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
     listo = true;
     aplicar(pendiente !== null ? pendiente : 0, true);
   });
@@ -413,9 +415,9 @@
     const capas = new Set(p.capas || []);
 
     const cam = p.cam;
-    const destino = { center: cam.c, zoom: cam.z - (esMovil() ? 0.8 : 0), pitch: esMovil() ? Math.min(cam.p || 0, 30) : (cam.p || 0), bearing: cam.b || 0,
-      // en móvil la tarjeta cubre la mitad inferior: el foco va en la parte visible
-      padding: esMovil() ? { top: 40, bottom: Math.round(window.innerHeight * 0.45), left: 0, right: 0 } : { top: 0, bottom: 0, left: 0, right: 0 } };
+    // en teléfono el mapa queda arriba y el texto debajo: nada lo tapa, solo es más chico
+    const destino = { center: cam.c, zoom: cam.z - (esMovil() ? 0.7 : 0), pitch: esMovil() ? Math.min(cam.p || 0, 30) : (cam.p || 0), bearing: cam.b || 0,
+      padding: { top: 0, bottom: 0, left: 0, right: 0 } };
     if (reducido) map.jumpTo(destino); else map.flyTo(Object.assign(destino, { duration: 2200, essential: true }));
 
     const vis = (id, on) => map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
@@ -473,6 +475,13 @@
   }
 
   // ---------- Scroll ----------
+  // Banda de activación: centro de la pantalla en escritorio; centro del área de texto (bajo el mapa) en teléfono
+  function margenActivacion() {
+    if (!esMovil()) return '-45% 0px -45% 0px';
+    const f = document.querySelector('.mapa-wrap').getBoundingClientRect().height / window.innerHeight;
+    const resto = 1 - f;
+    return `-${Math.round((f + resto * 0.4) * 100)}% 0px -${Math.round(resto * 0.4 * 100)}% 0px`;
+  }
   const obs = new IntersectionObserver(entradas => {
     entradas.forEach(e => {
       if (!e.isIntersecting) return;
@@ -483,7 +492,7 @@
       if (mini && MINIS[mini.dataset.mini]) MINIS[mini.dataset.mini](mini);
       aplicar(i);
     });
-  }, { rootMargin: '-45% 0px -45% 0px' });
+  }, { rootMargin: margenActivacion() });
   document.querySelectorAll('.paso').forEach(s => obs.observe(s));
 
   // Pintar las mini gráficas al cargar (por si el lector no llega con scroll)
