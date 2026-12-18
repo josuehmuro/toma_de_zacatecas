@@ -21,6 +21,7 @@ y entra a http://127.0.0.1:8000. Necesita internet (mapas, tipografías y librer
 - Coordenadas (aproximadas): `site/js/geo.js`
 - Créditos y licencias de las imágenes: `data/creditos.csv`
 - Fuentes históricas: `recursos/`
+- Tras cambiar CSS o JS, sube el número `?v=` de sus enlaces en `site/index.html` para que los navegadores no usen la versión vieja.
 
 ## Publicar
 
