@@ -416,7 +416,7 @@
 
     const cam = p.cam;
     // en teléfono el mapa queda arriba y el texto debajo: nada lo tapa, solo es más chico
-    const destino = { center: cam.c, zoom: cam.z - (esMovil() ? 0.7 : 0), pitch: esMovil() ? Math.min(cam.p || 0, 30) : (cam.p || 0), bearing: cam.b || 0,
+    const destino = { center: cam.c, zoom: cam.z - (esMovil() ? 1.4 : 0), pitch: esMovil() ? Math.min(cam.p || 0, 30) : (cam.p || 0), bearing: cam.b || 0,
       padding: { top: 0, bottom: 0, left: 0, right: 0 } };
     if (reducido) map.jumpTo(destino); else map.flyTo(Object.assign(destino, { duration: 2200, essential: true }));
 

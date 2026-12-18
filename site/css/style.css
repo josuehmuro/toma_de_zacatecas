@@ -217,7 +217,7 @@ svg.trazos path.mov.federal { stroke: var(--fe); stroke-dasharray: 2 5; }
 /* ---------- Móvil ---------- */
 @media (max-width: 767px) {
   html, body { overflow-x: clip; }
-  body { font-size: 19px; }
+  body { font-size: 17px; }
   .tarjeta .foto img { max-height: 24vh; }
   .icono.rifles { width: 24px; }
   .icono.fuego.arde { width: 40px; }
