@@ -311,9 +311,10 @@
 
 
     // Etiquetas HTML (sin glifos externos)
-    const etiqueta = (id, nombre, c, clase, offset = [17, 0]) => {
+    const etiqueta = (id, nombre, c, clase, offset = [esMovil() ? 12 : 17, 0]) => {
       // MapLibre fija la opacidad del elemento del marcador; la visibilidad va en un hijo
       const el = document.createElement('div');
+      el.className = 'marca-etq'; // por encima de fuegos y rifles
       const span = document.createElement('span');
       span.className = 'etq ' + clase; span.textContent = nombre;
       el.appendChild(span);
