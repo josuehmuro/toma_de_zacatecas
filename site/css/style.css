@@ -222,8 +222,8 @@ svg.trazos path.mov.federal { stroke: var(--fe); stroke-dasharray: 2 5; }
   .icono.rifles { width: 24px; }
   .icono.fuego.arde { width: 40px; }
   .portada { grid-template-columns: 1fr; gap: 1.5rem; }
-  /* Teléfono: mapa fijo arriba (proporción 2:3, ancho:alto, con tope de altura) y el texto se desplaza debajo */
-  .scrolly { display: block; --mapa-h: min(150vw, 58vh); }
+  /* Teléfono: mapa fijo arriba en un tercio de la pantalla; el texto se desplaza debajo */
+  .scrolly { display: block; --mapa-h: 34vh; }
   .mapa-wrap { position: sticky; top: 0; height: var(--mapa-h); padding: 0; z-index: 2;
     background: var(--papel); border-bottom: 2px solid var(--sepia); box-shadow: 0 4px 8px rgba(59, 42, 26, .25); }
   .mapa-wrap::after, #destello { inset: 0; }
