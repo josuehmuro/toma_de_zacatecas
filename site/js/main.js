@@ -406,6 +406,60 @@
     return falta >= 0 && falta <= 120;
   }
 
+  // ---------- Etiquetas sin encimarse ----------
+  // Coloca cada nombre visible a la derecha, izquierda, arriba o abajo de su punto, el primer lugar
+  // libre de otros nombres, puntos, íconos, reloj y leyenda. Las del paso (p.etiquetas) van primero;
+  // si una de las demás no cabe en ningún lado, se oculta.
+  let prioridad = [], rafDespeje = 0;
+  function programarDespeje() {
+    if (!rafDespeje) rafDespeje = requestAnimationFrame(() => { rafDespeje = 0; despejar(); });
+  }
+  function despejar() {
+    const cont = document.getElementById('mapa').getBoundingClientRect();
+    const caja = r => ({ l: r.left, r: r.right, t: r.top, b: r.bottom });
+    const choca = (a, b) => a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t;
+    const ocupado = [], nombres = [];
+    // reloj y leyenda nunca se tapan; íconos y puntos solo los puede tapar una etiqueta prioritaria
+    document.querySelectorAll('#reloj.visible, #leyenda').forEach(e => {
+      const r = e.getBoundingClientRect(); if (r.width) { ocupado.push(caja(r)); nombres.push(caja(r)); }
+    });
+    document.querySelectorAll('.icono.visible').forEach(e => {
+      const r = e.getBoundingClientRect(); if (r.width) ocupado.push(caja(r));
+    });
+    const lista = Object.entries(marcadores).filter(([, m]) => m.etq.classList.contains('visible'));
+    lista.sort(([a], [b]) => (prioridad.includes(b) ? 1 : 0) - (prioridad.includes(a) ? 1 : 0));
+    const datos = lista.map(([id, m]) => {
+      m.etq.style.transform = '';
+      const r = m.getElement().getBoundingClientRect(), off = m.getOffset().x;
+      const x0 = r.left - off, y0 = r.top + r.height / 2;
+      ocupado.push({ l: x0 - 5, r: x0 + 5, t: y0 - 5, b: y0 + 5 }); // el punto mismo
+      return { id, m, r, off };
+    });
+    datos.forEach(({ id, m, r, off }) => {
+      const w = r.width, h = r.height, sep = h / 2 + 7;
+      const opciones = [[0, 0], [-(w + 2 * off), 0], [-(off + w / 2), -sep], [-(off + w / 2), sep],
+        [0, -h * 0.75], [0, h * 0.75], [-(w + 2 * off), -h * 0.75], [-(w + 2 * off), h * 0.75]];
+      const fija = prioridad.includes(id);
+      const buscar = obst => {
+        for (const [dx, dy] of opciones) {
+          const c = { l: r.left + dx, r: r.right + dx, t: r.top + dy, b: r.bottom + dy };
+          const dentro = c.l >= cont.left + 2 && c.r <= cont.right - 2 && c.t >= cont.top + 2 && c.b <= cont.bottom - 2;
+          if (dentro && !obst.some(o => choca(c, o))) return [dx, dy, c];
+        }
+        return null;
+      };
+      // una etiqueta prioritaria puede quedar sobre un ícono, pero nunca sobre otro nombre
+      let elegida = buscar(ocupado) || (fija ? buscar(nombres) : null);
+      m.etq.classList.toggle('choca', !elegida);
+      if (elegida) {
+        m.etq.style.transform = elegida[0] || elegida[1] ? `translate(${elegida[0]}px, ${elegida[1]}px)` : '';
+        ocupado.push(elegida[2]); nombres.push(elegida[2]);
+      }
+    });
+  }
+  map.on('moveend', programarDespeje);
+  map.on('resize', programarDespeje);
+
   // ---------- Aplicar un paso ----------
   let actual = -1;
   function aplicar(i, forzar) {
@@ -419,6 +473,14 @@
     // en teléfono el mapa queda arriba y el texto debajo: nada lo tapa, solo es más chico
     const destino = { center: cam.c, zoom: cam.z - (esMovil() ? 1.4 : 0), pitch: esMovil() ? Math.min(cam.p || 0, 30) : (cam.p || 0), bearing: cam.b || 0,
       padding: { top: 0, bottom: 0, left: 0, right: 0 } };
+    // en teléfono, alejar lo necesario para que los lugares nombrados del paso queden dentro del mapa
+    const nombrados = (p.etiquetas || []).filter(id => marcadores[id]).map(id => marcadores[id].getLngLat());
+    if (esMovil() && nombrados.length && !cam.p) {
+      const b = new maplibregl.LngLatBounds(cam.c, cam.c);
+      nombrados.forEach(ll => { b.extend(ll); b.extend([2 * cam.c[0] - ll.lng, 2 * cam.c[1] - ll.lat]); });
+      const ajuste = map.cameraForBounds(b, { padding: { top: 30, bottom: 30, left: 90, right: 90 } });
+      if (ajuste && ajuste.zoom < destino.zoom) destino.zoom = ajuste.zoom;
+    }
     if (reducido) map.jumpTo(destino); else map.flyTo(Object.assign(destino, { duration: 2200, essential: true }));
 
     const vis = (id, on) => map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
@@ -452,6 +514,8 @@
     if (capas.has('baterias')) GEO.baterias.features.filter(f => !p.t || f.properties.fecha <= p.t).forEach(f => visibles.add('b_' + f.properties.id));
     if (capas.has('locales')) ['l_vetagrande', 'l_guadalupe'].forEach(id => { if (p.etiquetas && p.etiquetas.includes(id)) visibles.add(id); });
     Object.entries(marcadores).forEach(([id, m]) => m.etq.classList.toggle('visible', visibles.has(id)));
+    prioridad = [...(p.etiquetas || []), ...GEO.cerros.filter(k => enCombate(k, p)).map(k => 'c_' + k.id)];
+    programarDespeje();
 
     // reloj
     const enDia = p.t && p.t.startsWith(DIA);

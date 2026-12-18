@@ -197,6 +197,7 @@ td.ca { border-left: 4px solid var(--ca); }
   opacity: 0; transition: opacity .4s; pointer-events: none;
 }
 .etq.visible { opacity: 1; }
+.etq.visible.choca { opacity: 0; }
 .marca-etq { z-index: 3; }
 .etq.cerro { font-variant: small-caps; letter-spacing: .05em; font-size: 15px; font-weight: 600; }
 .etq.sitio { font-style: italic; }
